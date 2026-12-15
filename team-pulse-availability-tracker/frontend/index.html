@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TEAM PULSE — Know Your Team. Track Availability.</title>
+    <meta
+      name="description"
+      content="TEAM PULSE is a real-time team availability tracker backed by Flask and SQLite. Know your team and track availability with server-confirmed updates."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#dashboard" class="brand-link" aria-label="TEAM PULSE Home">
+          <svg
+            class="brand-icon"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+          <span class="brand-wordmark">TEAM PULSE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#dashboard" class="nav-link active">Dashboard</a>
+          <a href="#team-members" class="nav-link">Team Members</a>
+          <a href="#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+          >
+            <svg
+              id="icon-sun"
+              class="theme-icon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg
+              id="icon-moon"
+              class="theme-icon hidden"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="theme-label" class="theme-label">Dark Mode</span>
+          </button>
+
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav hidden" aria-label="Mobile Navigation">
+        <a href="#dashboard" class="mobile-nav-link">Dashboard</a>
+        <a href="#team-members" class="mobile-nav-link">Team Members</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <section id="dashboard" class="dashboard-hero container">
+        <div class="hero-header">
+          <div>
+            <h1 class="hero-title">Know Your Team. Track Availability.</h1>
+            <p class="hero-subtitle">
+              Real-time team availability workspace with server-confirmed status updates and persistent SQLite storage.
+            </p>
+          </div>
+          <div class="hero-meta">
+            <button type="button" id="refresh-btn" class="refresh-btn">
+              <svg
+                id="refresh-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                <path d="M21 3v5h-5" />
+              </svg>
+              <span>Sync Roster</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="summary-grid" aria-label="Availability Summary">
+          <article class="summary-card">
+            <div class="summary-label">Total Team Members</div>
+            <div id="total-count" class="summary-value tabular-nums">—</div>
+            <div class="summary-caption">Registered team directory</div>
+          </article>
+
+          <article class="summary-card summary-card-available">
+            <div class="summary-label">Available Members</div>
+            <div id="available-count" class="summary-value summary-value-available tabular-nums">—</div>
+            <div class="summary-caption">Ready for collaboration</div>
+          </article>
+
+          <article class="summary-card summary-card-unavailable">
+            <div class="summary-label">Not Available Members</div>
+            <div id="unavailable-count" class="summary-value summary-value-unavailable tabular-nums">—</div>
+            <div class="summary-caption">Currently away or offline</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="team-members" class="roster-section container">
+        <div class="toolbar">
+          <div class="search-wrapper">
+            <svg
+              class="search-icon"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search team members by name..."
+              aria-label="Search team members by name"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="filter-group" role="group" aria-label="Filter by availability">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="available">Available</button>
+            <button type="button" class="filter-btn" data-filter="unavailable">Not Available</button>
+          </div>
+        </div>
+
+        <div class="roster-meta-row">
+          <h2 class="section-heading">Team Members</h2>
+          <p id="results-meta" class="results-meta tabular-nums">Loading team members...</p>
+        </div>
+
+        <div id="error-banner" class="error-banner hidden" role="alert">
+          <div class="error-banner-body">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" x2="12" y1="8" y2="12" />
+              <line x1="12" x2="12.01" y1="16" y2="16" />
+            </svg>
+            <span id="error-banner-text">Unable to reach the backend server.</span>
+          </div>
+          <button type="button" id="retry-btn" class="retry-btn">Retry</button>
+        </div>
+
+        <div id="members-grid" class="members-grid" aria-live="polite">
+          <!-- Populated dynamically from GET /members -->
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p class="empty-state-title">No matching team members</p>
+          <p class="empty-state-desc">Try clearing your search query or switching the availability filter.</p>
+          <button type="button" id="reset-filters-btn" class="reset-filters-btn">Clear Filters</button>
+        </div>
+      </section>
+
+      <section id="about" class="about-section container">
+        <div class="about-card">
+          <div class="about-header">
+            <h2 class="section-heading">About TEAM PULSE</h2>
+            <p class="about-lead">
+              Built for engineering and product teams who need an unambiguous, truthful snapshot of who is currently available.
+            </p>
+          </div>
+          <div class="about-grid">
+            <div class="about-item">
+              <h3>Server-Confirmed Updates</h3>
+              <p>
+                Every toggle sends a validated PATCH request to the Flask API and waits for confirmation before updating card state or summary counts.
+              </p>
+            </div>
+            <div class="about-item">
+              <h3>Automatic Error Rollback</h3>
+              <p>
+                If the server cannot persist a change or is unreachable, the toggle immediately reverts to its original position with a clear notification.
+              </p>
+            </div>
+            <div class="about-item">
+              <h3>Persistent SQLite Storage</h3>
+              <p>
+                All member records and availability states are stored safely in SQLite so your team roster remains accurate across reloads and restarts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>TEAM PULSE · Know Your Team. Track Availability.</span>
+        <span>SQLite-Backed Availability Roster</span>
+      </div>
+    </footer>
+
+    <div id="toast-container" class="toast-container" aria-live="assertive" aria-atomic="true"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
